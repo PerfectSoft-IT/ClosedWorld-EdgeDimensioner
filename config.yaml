@@ -1,0 +1,85 @@
+# =====================================================================
+# 1. BUSINESS & HARDWARE PARAMETERS
+# =====================================================================
+teletraffic:
+  sla_target_p_loss: 0.01  # Service Level Agreement: Max 1% frame loss probability
+  video_fps: 30.0          # Discrete time quanta conversion (frames per second)
+
+# =====================================================================
+# 2. FILE PATHS & I/O
+# =====================================================================
+paths:
+  # Base directories
+  raw_data_dir: "data/raw"                     # Directory containing raw NVIDIA Omniverse logs
+  processed_data_dir: "data/processed"         # Directory for generated JSON/CSV matrices
+  logs_dir: "logs"                             # Directory for experiment metadata and logs
+  plots_dir: "output/plots"                    # Directory for rendered analytical graphs
+
+  # Explicit file definitions (Input/Output data)
+  gt_file: "ground_truth.json"                 # Raw spatial bounding box logs
+  camera_centric_params: "camera_centric_params.json" # Extracted discrete Markovian parameters
+  empirical_results: "empirical_results.json"  # Empirical P_loss and P_block curves
+  network_config_csv: "network_config.csv"     # Formatted teletraffic matrix for Kaufman-Roberts
+  final_dimensioning_results: "final_dimensioning_results.json" # Final comparative metrics (SOTA vs Proposed)
+  
+  # Output plots and logs
+  plot_capex_name: "capex_model_verification.png" # Rendered 'Money Graph' (CAPEX Benchmarking)
+  plot_robustness_name: "cv_robustness_proof.png" # Rendered binomial Temporal Ensembling proof
+  master_log_path: "master_experiment_log_B.json" # Historical repository journal for reproducibility
+
+# =====================================================================
+# 3. VISUALIZER SETTINGS & DIGITAL TWIN UI
+# =====================================================================
+visualizer:
+  start_frame: 0             # Starting frame for the Ground Truth playback
+  end_frame: 999999          # Ending frame (use a sufficiently high number to process the entire log)
+  playback_speed_ms: 30      # Render delay between frames in milliseconds (lower = faster playback)
+  window_width: 1400         # Default width of the interactive OpenCV rendering window (pixels)
+  window_height: 800         # Default height of the interactive OpenCV rendering window (pixels)
+
+# =====================================================================
+# 4. EXTRACTOR MODE & TOPOLOGY SELECTOR PARAMETERS
+# =====================================================================
+extractor:
+  # Set to True to force manual ROI coordinates from the visualizer
+  use_manual_zones: false  
+
+  operational_fov_size: 2.0     # Bounding block size (e.g., 2x2 meters)
+  target_num_operational: 20    # Number of multiplexed cameras to extract
+  min_distance: 8.0             # Spatial conflict prevention (min. distance e.g., 8 meters)
+  operational_min_visitors: 0   # Minimum unique objects to validate a region
+  
+  # AU (Allocation Unit) cost mapping for different operational tiers
+  # Format: [Percentile, AU Cost, Tier Name]
+  operational_tiers:
+    - [0.30, 90.0, "heavy_analytics"]  # Top 30% highly active zones
+    - [0.70, 65.0, "mid_analytics"]    # Next 40% mid-level zones
+    - [1.00, 30.0, "light_analytics"]  # Bottom 30% low-traffic zones
+
+# =====================================================================
+# 5. MANUAL ZONES (Used only if use_manual_zones is True)
+# Format: [x_min, x_max, y_min, y_max]
+# =====================================================================
+manual_zones:
+  Camera_1:
+    coords: [-62.23, -38.72, -44.42, -40.73]
+    type: "camera_centric"
+    au_cost: 10.0
+  Camera_2:
+    coords: [-65.56, -59.20, -69.98, -47.35]
+    type: "camera_centric"
+    au_cost: 30.0
+
+# =====================================================================
+# 6. VERIFICATION & ENSEMBLING PARAMETERS
+# =====================================================================
+verification:
+  r_nominal: 0.95            # Baseline recall of the isolated AI model under ideal conditions
+  consensus_ratio: 0.6666667 # 2/3 proportion of frames within the sliding window required for stable verdict
+
+# =====================================================================
+# 7. LOGGING CONFIGURATION
+# =====================================================================
+logging:
+  level: "INFO"                                     # Sensitivity level (DEBUG, INFO, WARNING, ERROR)
+  format: "[%(levelname)s] %(name)s - %(message)s"  # Console and notebook output format
