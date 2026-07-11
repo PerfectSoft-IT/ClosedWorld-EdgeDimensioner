@@ -28,8 +28,8 @@ This repository implements the mathematical core for dimensioning multi-tier ove
 * **2D BEV Digital Twin Visualizer**: An interactive OpenCV rendering engine for spatial data extraction and Camera-Centric teletraffic zone definition.
 * **Automated Spatial Data Ingestion**: Securely retrieves spatial datasets (calibration matrices, maps, Ground Truth logs) directly from the HuggingFace API.
 * **Time-Fractioning Algorithm**: Mathematically resolves multi-agent frame-sharing by converting physical image overlap into statistically disjoint time allocations. This ensures model validity for the recursive Engset state equations.
-* **Temporal Ensembling Proof**: Demonstrates that intentional teletraffic frame loss ($P_{\text{loss}} \le 1.0\%$) is safely mitigated by Temporal Ensembling, preserving effective system recall without degrading safety-critical Service Level Agreements (SLAs).
-* **Discrete-Time Markovian Extractor**: Iterates video frames as atomic time quanta to extract precise, dimensionless Arrival ($\gamma$) and Service ($\mu$) intensities, backed by an algebraic integrity proof.
+* **Temporal Ensembling Verification**: Demonstrates that intentional teletraffic frame loss ($P_{\text{loss}} \le 1.0\%$) is safely mitigated by Temporal Ensembling, preserving effective system recall without degrading safety-critical Service Level Agreements (SLAs).
+* **Discrete-Time Markovian Extractor**: Iterates video frames as atomic time quanta to extract precise, dimensionless Arrival ($\gamma$) and Service ($\mu$) intensities, backed by an algebraic integrity verification.
 * **Multi-Rate Kaufman-Roberts Solver**: Executes a deterministic bisection search across the multi-rate state space to compute the precise server allocation (Allocation Units) constrained by the Call Congestion SLA target.
 
 ---
@@ -50,15 +50,15 @@ Executing the 5th notebook generates rigorous analytical plots benchmarking the 
 
 ### 1. CAPEX Capacity Verification Graph
 
-Validated against the synthetic NVIDIA PhysicalAI-SmartSpaces dataset, this plot proves the multi-rate Engset distribution is the mathematically appropriate model. It achieves a direct hardware resource reduction compared to heuristic computer vision peak provisioning, effectively eliminating the over-provisioning flaw of other models.
+Validated against the synthetic NVIDIA PhysicalAI-SmartSpaces dataset, this plot proves the multi-rate Engset distribution is the mathematically appropriate model. It achieves a direct hardware resource reduction compared to heuristic computer vision peak provisioning, effectively eliminating the over-provisioning tendencies of heuristic computer vision models.
 
 ![CAPEX Benchmarking](src/img_capex_model_verification.png)
 
 
 
-### 2. Perception Preservation Robustness Proof
+### 2. QoS/QoE Robustness Verification
 
-Using cumulative binomial distribution modeling, this plot proves that a controlled teletraffic frame loss target of $P_{\text{loss}} \le 1.0\%$ is safely absorbed by Temporal Ensembling. It demonstrates that intentional frame dropping introduces strictly zero degradation to effective system recall.
+Using cumulative binomial distribution modeling, this plot demonstrates that a controlled teletraffic frame loss target of $P_{\text{loss}} \le 1.0\%$ is safely absorbed by Temporal Ensembling. It demonstrates that intentional frame dropping introduces strictly zero degradation to effective system recall.
 
 ![Robustness Proof](src/img_cv_robustness_proof.png)
 
